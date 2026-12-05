@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Minetrix</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="grassbar" aria-hidden="true"></div>
+<main>
+  <header class="plaque">
+    <button id="theme" class="blk gold" aria-label="Toggle day and night" style="padding:0">☀</button>
+    <h1>⛏ MINETRIX</h1>
+    <p>Matrix Operations — Block by Block</p>
+  </header>
+
+  <section class="panel lesson" aria-label="Lesson">
+    <div class="row" style="justify-content:space-between">
+      <h2 id="lt" style="margin:0"></h2>
+      <button id="ltoggle" class="blk stone" aria-expanded="false">📖 LESSON</button>
+    </div>
+    <div id="lbody" class="body hide">
+      <div id="lp"></div>
+      <div class="recipe"><small>CRAFTING RECIPE</small><span id="lr"></span></div>
+      <pre id="lex"></pre>
+      <div class="warn" role="note" id="lw"></div>
+      <div class="row" style="margin-top:12px">
+        <button id="lprev" class="blk stone">◀ PREV</button>
+        <button id="lnext" class="blk stone">NEXT ▶</button>
+        <button id="ltry" class="blk gold hide">⛏ TRY IT</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="row" id="chips" style="margin-top:14px" role="group" aria-label="Operation"></div>
+  <p id="opinfo" style="margin:4px 0 0"></p>
+
+  <div class="panel" id="pA"></div>
+  <div class="panel hide" id="pK">
+    <h3>✕ Scalar k</h3>
+    <input id="k" class="cell" inputmode="decimal" placeholder="k" aria-label="Scalar k" style="background:#fff;color:#111">
+  </div>
+  <div class="panel" id="pB"></div>
+
+  <div class="row" style="margin-top:14px">
+    <button id="compute" class="blk go">▶ COMPUTE</button>
+    <button id="clear" class="blk stone">↺ CLEAR</button>
+    <button id="example" class="blk gold">✦ EXAMPLE</button>
+  </div>
+
+  <div id="out" aria-live="polite"></div>
+  <footer>Minetrix — built block by block.</footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

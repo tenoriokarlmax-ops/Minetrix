@@ -1,0 +1,6 @@
+{
+  "appId": "com.minetrix.app",
+  "appName": "Minetrix",
+  "webDir": "www",
+  "android": { "backgroundColor": "#3a2a1b" }
+}
