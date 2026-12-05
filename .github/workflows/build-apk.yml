@@ -5,6 +5,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+defaults:
+  run:
+    working-directory: minetrix-apk
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -21,7 +24,7 @@ jobs:
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - run: cp android/app/build/outputs/apk/debug/app-debug.apk Minetrix.apk
       - uses: actions/upload-artifact@v4
-        with: { name: Minetrix-apk, path: Minetrix.apk }
+        with: { name: Minetrix-apk, path: minetrix-apk/Minetrix.apk }
       - uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/')
-        with: { files: Minetrix.apk }
+        with: { files: minetrix-apk/Minetrix.apk }
